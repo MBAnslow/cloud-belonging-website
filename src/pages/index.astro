@@ -153,10 +153,21 @@ const introLetters = introPhrases.map((phrase, p) => {
       <p class="eyebrow">Upcoming</p>
       <h2>See the installation</h2>
       <p class="lede">
-        We are planning to show <em>Cloudfulness</em> towards the end of <strong>November 2026</strong>, with other
-        viewings in the near future.
+        <em>Cloudfulness</em> will be presented at École Normale Supérieure – PSL on Friday 20 and Saturday 21 November 2026.
       </p>
-      <p class="lede"><strong>More details coming soon.</strong></p>
+      <p class="lede">To come and try it, please register below.</p>
+      <ul class="upcoming-slots">
+        <li>
+          <strong>Friday 20</strong>
+          5pm Étincelle talk, then an open demo from 6–8pm. Free, registration required.
+          <a href="https://tiny.cc/CloudfulnessDemoNovember">Register for Friday <span aria-hidden="true">→</span></a>
+        </li>
+        <li>
+          <strong>Saturday 21</strong>
+          Open viewing from 8:30pm to 2am. A ticket for the gala is required.
+          <a href="https://lanuit.ens.fr/">Tickets for Saturday <span aria-hidden="true">→</span></a>
+        </li>
+      </ul>
     </div>
   </section>
 
@@ -764,6 +775,26 @@ const introLetters = introPhrases.map((phrase, p) => {
   }
   .upcoming-inner .lede {
     margin-inline: auto;
+  }
+  .upcoming-slots {
+    list-style: none;
+    margin: 2rem auto 0;
+    padding: 0;
+    display: grid;
+    gap: 1.25rem;
+    max-width: 36rem;
+    text-align: left;
+  }
+  .upcoming-slots li {
+    display: grid;
+    gap: 0.35rem;
+    padding: 1.1rem 1.25rem;
+    border-radius: var(--radius);
+    background: rgb(255 255 255 / 0.55);
+  }
+  .upcoming-slots a {
+    width: fit-content;
+    font-weight: 600;
   }
   /* A single, fixed wash in the dawn colours of the cloud, fading out at the edges. */
   .upcoming {
