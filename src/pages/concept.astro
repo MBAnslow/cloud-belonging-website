@@ -7,9 +7,9 @@ import Figure from '../components/Figure.astro';
 import CloudFrame from '../components/CloudFrame.astro';
 import ScoreGrid from '../components/ScoreGrid.astro';
 import { references } from '../data/references';
-import alphaWarm from '../assets/photos/alpha-warm.jpg';
-import conceptHero from '../assets/photos/concept-hero.jpg';
-import teapotWaterCycle from '../assets/photos/teapot-water-cycle.jpg';
+import alphaWarm from '../assets/photos/concept/alpha-warm.jpg';
+import conceptHero from '../assets/photos/concept/concept-hero.jpg';
+import teapotWaterCycle from '../assets/photos/concept/teapot-water-cycle.png';
 
 const facets = [
   {
@@ -150,8 +150,8 @@ const contents: ContentsGroup[] = [
     title: 'Our slice of belonging',
     tone: tones.belonging,
     labelColor: '#0d8ece',
-    previewAlpha: 0.29,
-    gradient: { m1: 54, m2: 57, m3: 28, p1: 0, p2: 48, p3: 54, glow: 0.47, glowX: 16, glowY: 51, c1: '#2d9bd2', c2: '#54f8f5', c3: '#00eeff' },
+    previewAlpha: 0.36,
+    gradient: { m1: 24, m2: 40, m3: 22, p1: 0, p2: 47, p3: 54, glow: 0.47, glowX: 16, glowY: 51, c1: '#2d9bd2', c2: '#54f8f5', c3: '#00eeff' },
     items: [
       {
         id: 'what',
@@ -175,8 +175,8 @@ const contents: ContentsGroup[] = [
     title: 'Installation design',
     tone: '#ffae00',
     labelColor: '#9b2f16',
-    previewAlpha: 0.29,
-    gradient: { m1: 24, m2: 36, m3: 33, p1: 0, p2: 27, p3: 70, glow: 0, glowX: 64, glowY: 67, c1: '#00e1ff', c2: '#ff8800', c3: '#ff2600' },
+    previewAlpha: 0.3,
+    gradient: { m1: 14, m2: 17, m3: 18, p1: 9, p2: 27, p3: 70, glow: 0, glowX: 64, glowY: 67, c1: '#00e1ff', c2: '#ff8800', c3: '#ff2600' },
     items: [
       {
         id: 'into-a-room',
@@ -194,8 +194,8 @@ const contents: ContentsGroup[] = [
     id: 'part-bibliography',
     title: 'Bibliography',
     tone: tones.bibliography,
-    previewAlpha: 0.29,
-    gradient: { m1: 33, m2: 27, m3: 25, p1: 3, p2: 20, p3: 65, glow: 0.62, glowX: 10, glowY: 100, c1: '#ff2500', c2: '#c800ff', c3: '#3366ff' },
+    previewAlpha: 0.34,
+    gradient: { m1: 17, m2: 16, m3: 19, p1: 3, p2: 20, p3: 65, glow: 0.48, glowX: 10, glowY: 100, c1: '#ff2500', c2: '#c800ff', c3: '#3366ff' },
     items: [
       {
         id: 'references',
@@ -332,7 +332,7 @@ const questions = [
         alt="A dreamy watercolor illustration of a teapot with steam rising to form a beautiful landscape showing the water cycle: a rain cloud, flowing river, mountains, and floating blossoms."
         widths={[400, 700, 1000]}
         sizes="(min-width: 60rem) 26rem, 100vw"
-        class="reveal"
+        class="teapot reveal"
       />
     </div>
   </section>
@@ -448,6 +448,9 @@ const questions = [
 </Base>
 
 <style>
+  :global(figure.fig.teapot img) {
+    background: transparent;
+  }
   :global(main) {
     --page-paper: var(--paper);
   }

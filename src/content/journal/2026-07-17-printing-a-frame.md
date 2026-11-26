@@ -40,6 +40,6 @@ Not everything went to plan. On the printer at Sony CSL Paris, one print failed 
 
 We were also trying out combining smaller pieces of wood together with dowels and wood glue but this was far too brittle.
 
-![A failed print at Sony CSL Paris: a large blob of melted white filament has engulfed the 3D printer’s nozzle and print head](../../assets/photos/print-frame-1.jpg)
+![A failed print at Sony CSL Paris: a large blob of melted white filament has engulfed the 3D printer’s nozzle and print head](../../assets/photos/journal/print-frame-1.jpg)
 
-![The printer’s hot end from below, buried in melted white filament with its red heater wires trapped inside](../../assets/photos/print-frame-2.jpg)
+![The printer’s hot end from below, buried in melted white filament with its red heater wires trapped inside](../../assets/photos/journal/print-frame-2.jpg)

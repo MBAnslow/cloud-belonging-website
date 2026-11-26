@@ -3,7 +3,7 @@ title: 'First experiments with mesh'
 date: 2026-05-21
 stage: Making
 summary: 'Our first attempts at building a cloud by hand, from plastic mesh and zip ties.'
-cover: ../../assets/photos/mesh-zephir.jpg
+cover: ../../assets/photos/journal/mesh-zephir.jpg
 coverAlt: 'Zéphir kneeling on the studio floor, shaping a sheet of green plastic mesh into a cloud form.'
 gallery:
   - src: ../../assets/journal/2026-05-21-mesh-and-tulle/first-mesh-play.jpg
@@ -25,7 +25,7 @@ We finally got our hands on materials.
 
 The plastic mesh (chicken fencing) is cheap, light and easy to cut and deform. Once deformed, zip ties can be used to hold together the shape. I liked to think of it like applying local constraints to the structure to hold that part in place.
 
-![A hand holding up a first attempt at a cloud made of green plastic mesh](../../assets/photos/mesh-first-attempt.jpg)
+![A hand holding up a first attempt at a cloud made of green plastic mesh](../../assets/photos/journal/mesh-first-attempt.jpg)
 
 We also tried chaining zip ties together and connecting distant parts of the structure together to apply global constraints on the structure.
 

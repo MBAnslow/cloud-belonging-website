@@ -29,7 +29,7 @@ We went on a couple of field trips to see how others deal with immersive experie
 
 ## Le Grand Hôtel des Rêves
 
-![Outside the Grand Hôtel des Rêves.](../../assets/photos/visit-grand-hotel.jpg)
+![Outside the Grand Hôtel des Rêves.](../../assets/photos/journal/visit-grand-hotel.jpg)
 
 [Le Grand Hôtel des Rêves](https://www.legrandhoteldesreves.fr/spectaclejulesverne) is an immersive show in a historic house in the 5th arrondissement. In small groups you move from room to room, led by the inhabitants of the hotel, through the worlds of Jules Verne: the Nautilus, the rocket, and the other sets.
 

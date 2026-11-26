@@ -4,7 +4,7 @@ import { Image } from 'astro:assets';
 import type { CollectionEntry } from 'astro:content';
 import { formatDate } from '../lib/journal';
 import GenerativeCover from './GenerativeCover.astro';
-import discussionPlaceholder from '../assets/photos/discussion-placeholder.png';
+import discussionPlaceholder from '../assets/photos/journal/discussion-placeholder.png';
 
 const stagePlaceholders: Partial<Record<CollectionEntry<'journal'>['data']['stage'], ImageMetadata>> = {
   Conversation: discussionPlaceholder,

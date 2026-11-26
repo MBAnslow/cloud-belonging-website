@@ -6,7 +6,8 @@ import Cloud3D from '../components/Cloud3D.astro';
 import CloudFrame from '../components/CloudFrame.astro';
 import { getJournal } from '../lib/journal';
 import { site } from '../data/site';
-import callForBelonging from '../assets/photos/call-for-belonging-flag.jpg';
+import callForBelonging from '../assets/photos/home/call-for-belonging-flag.jpg';
+import LogoCurves from '../components/LogoCurves.astro';
 
 const journal = await getJournal();
 const latest = journal.slice(0, 4);
@@ -231,6 +232,7 @@ const introLetters = introPhrases.map((phrase, p) => {
       />
     </div>
   </section>
+  <LogoCurves selector="#call-for-belonging img:not(.spill)" />
 </Base>
 
 <script>

@@ -15,7 +15,7 @@ npm run build    # static site in dist/
 | What | Where |
 | --- | --- |
 | Process journal entries | `src/content/journal/*.md` |
-| Photos (optimised at build time) | `src/assets/photos/` |
+| Photos (optimised at build time) | `src/assets/photos/<page>/` |
 | Videos + poster frames | `public/video/` |
 | Site title, team, contact email, nav | `src/data/site.ts` |
 | Phases of the experience | `src/data/phases.ts` |
@@ -33,7 +33,7 @@ title: 'The first night with visitors'
 date: 2026-10-01
 stage: Sharing            # Proposal | Exploration | Making | Sharing
 summary: 'One or two sentences shown on cards and in link previews.'
-cover: ../../assets/photos/my-photo.jpg   # optional
+cover: ../../assets/photos/journal/my-photo.jpg   # optional
 coverAlt: 'Describe the photo for screen readers.'
 video: my-clip            # optional, refers to public/video/my-clip.mp4 + .jpg
 tags: [installation, visitors]
@@ -41,7 +41,7 @@ draft: false              # true = only visible in `npm run dev`
 ---
 
 Write the entry in Markdown. Images can be embedded with
-![Alt text](../../assets/photos/another-photo.jpg)
+![Alt text](../../assets/photos/journal/another-photo.jpg)
 ```
 
 ## Adding media
@@ -50,7 +50,7 @@ Photos from an iPhone (HEIC) need converting first. This also strips location me
 
 ```bash
 sips -s format jpeg -Z 2000 IMG_1234.HEIC --out /tmp/tmp.jpg
-ffmpeg -i /tmp/tmp.jpg -map_metadata -1 -q:v 3 src/assets/photos/descriptive-name.jpg
+ffmpeg -i /tmp/tmp.jpg -map_metadata -1 -q:v 3 src/assets/photos/journal/descriptive-name.jpg
 ```
 
 Short, muted, web-friendly video clips plus a poster frame:

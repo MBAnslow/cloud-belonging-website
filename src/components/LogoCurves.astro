@@ -1,0 +1,226 @@
+---
+interface Props {
+  /** CSS selector for the photos that should carry the logo curves. */
+  selector: string;
+  /** Show the tuning panel when the page is opened with ?curve-debug. */
+  debug?: boolean;
+}
+
+const { selector, debug = false } = Astro.props;
+---
+
+<span data-logo-curves-root data-selector={selector} data-debug={debug ? 'true' : 'false'} hidden></span>
+
+<script>
+  const root = document.querySelector<HTMLElement>('[data-logo-curves-root]');
+  const imageSelector = root?.dataset.selector;
+  if (root && imageSelector) {
+    const curvePaths = [
+      'M270 535C320 545 360 570 390 605',
+      'M270 495C420 470 560 640 720 625C850 615 905 560 880 525',
+      'M155 575C130 640 250 700 435 680',
+      'M725 348C820 350 905 420 855 495',
+    ];
+
+    const ns = 'http://www.w3.org/2000/svg';
+
+    // Continue each curve along its end tangents so the stroke enters and leaves the photo.
+    const through = (d: string, reach: number) => {
+      const n = d.match(/-?\d+/g)!.map(Number);
+      const start = [n[0], n[1]];
+      const firstCtrl = [n[2], n[3]];
+      const cubics: number[][] = [];
+      for (let i = 2; i < n.length; i += 6) cubics.push(n.slice(i, i + 6));
+      const last = cubics[cubics.length - 1];
+      const endCtrl = [last[2], last[3]];
+      const end = [last[4], last[5]];
+      const step = (x: number, y: number) => {
+        const m = Math.hypot(x, y) || 1;
+        return [(x / m) * reach, (y / m) * reach];
+      };
+      const back = step(start[0] - firstCtrl[0], start[1] - firstCtrl[1]);
+      const fore = step(end[0] - endCtrl[0], end[1] - endCtrl[1]);
+      const from = [start[0] + back[0], start[1] + back[1]];
+      const to = [end[0] + fore[0], end[1] + fore[1]];
+      const lead = [from[0] + (start[0] - from[0]) * 0.55, from[1] + (start[1] - from[1]) * 0.55];
+      const tail = [end[0] + (to[0] - end[0]) * 0.45, end[1] + (to[1] - end[1]) * 0.45];
+      const body = cubics.map((c) => `C${c.join(' ')}`).join(' ');
+      return `M${from.join(' ')} C${lead.join(' ')} ${start.join(' ')} ${start.join(' ')} ${body} C${end.join(' ')} ${tail.join(' ')} ${to.join(' ')}`;
+    };
+
+    const settings = {
+      overlay: 1,
+      peak: 0.95,
+      faint: 0.73,
+      fadeFloor: 0.6,
+      widthMin: 3,
+      widthMax: 60,
+      reach: 770,
+      drift: 42,
+    };
+
+    let fadeId = 0;
+    const strokes = (svg: SVGSVGElement, transform: string, maxOpacity: number, widthOffset: number, extended: string[]) => {
+      const defs = svg.querySelector('defs') ?? svg.insertBefore(document.createElementNS(ns, 'defs'), svg.firstChild);
+      const group = document.createElementNS(ns, 'g');
+      group.setAttribute('transform', transform);
+      group.setAttribute('fill', 'none');
+      group.setAttribute('stroke-linecap', 'round');
+      const span = Math.max(0, settings.widthMax - settings.widthMin);
+      extended.forEach((d, i) => {
+        const spread = (i * 17 + widthOffset * 13) % 62;
+        const peak = maxOpacity * (settings.fadeFloor + (spread / 100) * (1 - settings.fadeFloor));
+        const id = `curve-fade-${fadeId++}`;
+        const fade = document.createElementNS(ns, 'linearGradient');
+        fade.id = id;
+        fade.setAttribute('gradientUnits', 'userSpaceOnUse');
+        fade.setAttribute('x1', String(80 + ((i * 90 + widthOffset * 40) % 500)));
+        fade.setAttribute('y1', '290');
+        fade.setAttribute('x2', String(480 + ((i * 70) % 500)));
+        fade.setAttribute('y2', '770');
+        for (const [offset, amount] of [
+          [0, 0],
+          [0.28, peak * 0.35],
+          [0.55, peak],
+          [0.78, peak * 0.22],
+          [1, 0],
+        ] as const) {
+          const stop = document.createElementNS(ns, 'stop');
+          stop.setAttribute('offset', String(offset));
+          stop.setAttribute('stop-color', '#fff');
+          stop.setAttribute('stop-opacity', amount.toFixed(2));
+          fade.append(stop);
+        }
+        defs.append(fade);
+        const path = document.createElementNS(ns, 'path');
+        path.setAttribute('d', d);
+        path.setAttribute('stroke', `url(#${id})`);
+        path.setAttribute('stroke-width', String(Math.round(settings.widthMin + ((i * 3 + widthOffset) % 8) / 7 * span)));
+        group.append(path);
+      });
+      return group;
+    };
+
+    const fit = (img: HTMLImageElement, svg: SVGSVGElement) => {
+      svg.style.top = `${img.offsetTop}px`;
+      svg.style.left = `${img.offsetLeft}px`;
+      svg.style.width = `${img.offsetWidth}px`;
+      svg.style.height = `${img.offsetHeight}px`;
+      const mask = getComputedStyle(img).maskImage;
+      if (mask && mask !== 'none') {
+        svg.style.maskImage = mask;
+        svg.style.webkitMaskImage = mask;
+        svg.style.maskSize = '100% 100%';
+        svg.style.webkitMaskSize = '100% 100%';
+        svg.style.maskRepeat = 'no-repeat';
+        svg.style.webkitMaskRepeat = 'no-repeat';
+        svg.style.maskComposite = 'intersect';
+        svg.style.webkitMaskComposite = 'source-in';
+      }
+    };
+
+    const mounts: { img: HTMLImageElement; svg: SVGSVGElement; index: number }[] = [];
+
+    const draw = () => {
+      const extended = curvePaths.map((d) => through(d, settings.reach));
+      document.documentElement.style.setProperty('--curve-overlay', String(settings.overlay));
+      document.documentElement.style.setProperty('--curve-drift', `${settings.drift}px`);
+      for (const { img, svg, index } of mounts) {
+        svg.querySelector('defs')?.remove();
+        svg.querySelector('.drift')?.remove();
+        const drift = document.createElementNS(ns, 'g');
+        drift.setAttribute('class', 'drift');
+        const turn = (index * 37) % 46 - 18;
+        const shiftX = (index * 53) % 220 - 60;
+        const shiftY = (index * 29) % 160 - 40;
+        drift.append(
+          strokes(svg, `translate(${shiftX} ${shiftY}) rotate(${turn} 530 520)`, settings.peak, index, extended),
+          strokes(svg, `translate(${140 - shiftX} ${90 - shiftY}) rotate(${-turn - 8} 480 500)`, settings.faint, index + 3, extended),
+        );
+        svg.append(drift);
+        fit(img, svg);
+      }
+    };
+
+    document.querySelectorAll<HTMLImageElement>(imageSelector).forEach((img, index) => {
+      const host = img.parentElement;
+      if (!host || host.querySelector('.logo-curves')) return;
+      host.style.position = 'relative';
+      const svg = document.createElementNS(ns, 'svg');
+      svg.setAttribute('class', 'logo-curves');
+      svg.setAttribute('viewBox', '80 290 900 480');
+      svg.setAttribute('preserveAspectRatio', 'xMidYMid slice');
+      svg.setAttribute('aria-hidden', 'true');
+      host.append(svg);
+      mounts.push({ img, svg, index });
+      if (!img.complete) img.addEventListener('load', () => fit(img, svg));
+      new ResizeObserver(() => fit(img, svg)).observe(img);
+    });
+    draw();
+
+    const params = new URLSearchParams(location.search);
+    if (root.dataset.debug === 'true' && params.has('curve-debug') && !document.querySelector('.curve-debug')) {
+      const controls: [keyof typeof settings, string, number, number, number][] = [
+        ['overlay', 'Overall strength (maximum)', 0, 1, 0.01],
+        ['peak', 'Strongest line', 0, 1, 0.01],
+        ['faint', 'Quietest line', 0, 1, 0.01],
+        ['fadeFloor', 'How even the fade stays', 0, 1, 0.01],
+        ['widthMin', 'Thinnest line', 1, 40, 1],
+        ['widthMax', 'Thickest line', 1, 60, 1],
+        ['reach', 'How far lines run past the photo', 0, 1600, 10],
+        ['drift', 'Drift distance', 0, 80, 1],
+      ];
+      const panel = document.createElement('div');
+      panel.className = 'curve-debug';
+      panel.innerHTML = `<strong>Photo curves</strong>${controls
+        .map(
+          ([key, label, min, max, step]) =>
+            `<label>${label}<span><input type="range" name="${key}" min="${min}" max="${max}" step="${step}" value="${settings[key]}"><output>${settings[key]}</output></span></label>`,
+        )
+        .join('')}<button type="button">Copy values</button>`;
+      panel.addEventListener('input', (e) => {
+        const input = e.target as HTMLInputElement;
+        settings[input.name as keyof typeof settings] = Number(input.value);
+        input.nextElementSibling!.textContent = input.value;
+        draw();
+      });
+      panel.querySelector('button')!.addEventListener('click', (e) => {
+        navigator.clipboard.writeText(JSON.stringify(settings));
+        (e.target as HTMLButtonElement).textContent = 'Copied';
+      });
+      Object.assign(panel.style, {
+        position: 'fixed', right: '1rem', bottom: '1rem', zIndex: '9999', width: '18rem', maxHeight: '80vh', overflow: 'auto',
+        padding: '0.9rem 1rem', display: 'grid', gap: '0.55rem', font: '12px/1.3 system-ui, sans-serif', color: '#111',
+        background: 'rgba(255,255,255,0.94)', border: '1px solid #ccc', borderRadius: '8px', boxShadow: '0 6px 24px rgba(0,0,0,0.15)',
+      });
+      panel.querySelectorAll('label').forEach((l) => Object.assign(l.style, { display: 'grid', gap: '0.2rem' }));
+      panel.querySelectorAll('label span').forEach((s) => Object.assign((s as HTMLElement).style, { display: 'flex', gap: '0.5rem', alignItems: 'center' }));
+      panel.querySelectorAll('input').forEach((i) => (i.style.flex = '1'));
+      document.body.append(panel);
+    }
+  }
+</script>
+
+<style is:global>
+  .logo-curves {
+    position: absolute;
+    z-index: 1;
+    pointer-events: none;
+    overflow: hidden;
+    mix-blend-mode: soft-light;
+    opacity: var(--curve-overlay, 1);
+    border-radius: inherit;
+  }
+  .logo-curves .drift {
+    transform-box: view-box;
+    transform-origin: center;
+    animation: curve-drift 24s ease-in-out infinite alternate;
+  }
+  @keyframes curve-drift {
+    from { transform: translate(0, 0); }
+    to { transform: translate(var(--curve-drift, 42px), calc(var(--curve-drift, 42px) * -0.64)); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .logo-curves .drift { animation: none; }
+  }
+</style>

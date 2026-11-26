@@ -3,7 +3,7 @@ title: 'A research notebook at “Quand le ciel recule”'
 date: 2026-07-02
 stage: Article
 summary: 'First public sharing of the work in progress, at an art–science day on atmosphere at the Académie du Climat in Paris.'
-cover: ../../assets/photos/zephir-explains-hands-up.jpg
+cover: ../../assets/photos/about/zephir-explains-hands-up.jpg
 coverAlt: 'Zéphir presenting the Cloudfulness concept at the Académie du Climat in Paris.'
 clips:
   - name: journal/shot-between-people-mockup
@@ -32,7 +32,7 @@ tags: [talk, Réespiration, research-creation]
 
 Zéphir presented *A Space in Us — carnet de recherche* at [Quand le ciel recule](https://www.academieduclimat.paris/evenements/quand-le-ciel-recule-journee-de-couplage-art-science/), a day pairing art and science around the atmosphere, at the Académie du Climat in Paris. (*A Space in Us* was the installation's working title at the time. It is now *Cloudfulness*.)
 
-![The audience on red chairs in a high-ceilinged room with a chandelier, facing the screen](../../assets/photos/talk-audience.jpg)
+![The audience on red chairs in a high-ceilinged room with a chandelier, facing the screen](../../assets/photos/journal/talk-audience.jpg)
 
 The talk opened the notebook rather than presenting a finished work. Drawing on cognitive science, it explored how to design and measure lived experience, and it followed two projects inviting contemplation and a more sensitive perception of our interdependence: *Réespiration* and *A Space in Us*.
 

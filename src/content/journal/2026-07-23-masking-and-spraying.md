@@ -13,7 +13,7 @@ clips:
   - name: journal/timelapse-remove-mask
     caption: 'Removing the mask, sped up.'
 gallery:
-  - src: ../../assets/photos/build-pyramid-floor.jpg
+  - src: ../../assets/photos/journal/build-pyramid-floor.jpg
     alt: 'The mesh-wrapped pyramid on the workshop floor, with every LED pixel capped in masking tape.'
     caption: 'Every LED masked.'
   - src: ../../assets/journal/2026-07-23-masking-and-spraying/taping-before-spray.jpg

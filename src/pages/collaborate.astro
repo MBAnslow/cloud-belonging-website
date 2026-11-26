@@ -3,15 +3,16 @@ import { url } from '../lib/url';
 import Base from '../layouts/Base.astro';
 import Checklist from '../components/Checklist.astro';
 import CloudFrame from '../components/CloudFrame.astro';
-import callForBelonging from '../assets/photos/call-for-belonging-flag.jpg';
+import callForBelonging from '../assets/photos/home/call-for-belonging-flag.jpg';
 import Figure from '../components/Figure.astro';
 import { Image } from 'astro:assets';
-import exhibitionPlan from '../assets/photos/exhibition-top-down.jpg';
-import imgPeople from '../assets/photos/belonging-people.jpg';
-import imgOurselves from '../assets/photos/belonging-ourselves.jpg';
-import imgNature from '../assets/photos/belonging-nature.jpg';
-import belongingApp from '../assets/photos/belonging-app.jpg';
-import collaborateWorkshop from '../assets/photos/collaborate-workshop.jpg';
+import exhibitionPlan from '../assets/photos/collaborate/exhibition-top-down.png';
+import imgPeople from '../assets/photos/collaborate/belonging-people.jpg';
+import imgOurselves from '../assets/photos/collaborate/belonging-ourselves.jpg';
+import imgNature from '../assets/photos/collaborate/belonging-nature.jpg';
+import belongingApp from '../assets/photos/collaborate/belonging-app.jpg';
+import collaborateWorkshop from '../assets/photos/collaborate/collaborate-workshop.jpg';
+import LogoCurves from '../components/LogoCurves.astro';
 
 
 const belongings = [
@@ -122,7 +123,7 @@ const belongings = [
           <Figure
             src={collaborateWorkshop}
             alt="A warm, sunlit watercolour painting of people sitting around a wooden table in a creative workshop, collaborating with laptops, papers, and plants."
-            widths={[500, 800]}
+            widths={[520, 840]}
             sizes="(min-width: 60rem) 34rem, 100vw"
             class="workshop-image"
           />
@@ -261,6 +262,7 @@ const belongings = [
     </div>
   </section>
 
+  <LogoCurves selector="#main img:not(.spill)" debug />
 </Base>
 
 <style>

@@ -4,7 +4,7 @@ import PageHeader from '../../components/PageHeader.astro';
 import JournalCard from '../../components/JournalCard.astro';
 import { getJournal } from '../../lib/journal';
 import { url } from '../../lib/url';
-import buildStuffing from '../../assets/photos/build-stuffing.jpg';
+import buildStuffing from '../../assets/photos/installation/build-stuffing.jpg';
 
 const entries = await getJournal();
 const stages = ['Concept formation', 'Conversation', 'Making', 'Exploration', 'Article'] as const;

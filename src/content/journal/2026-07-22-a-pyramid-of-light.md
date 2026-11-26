@@ -29,7 +29,7 @@ tags: [structure, light, 3D printing, fabrication]
 
 We attached wooden rods to the printed joints by drilling holes into them and fastening them with screws. We finally had the structure of the pyramid: light enough to hang but strong enough to support the rest of the structure.
 
-![Wooden dowels and 3D-printed joints laid out on the workshop floor between strips of red and white tape](../../assets/photos/build-dowels.jpg)
+![Wooden dowels and 3D-printed joints laid out on the workshop floor between strips of red and white tape](../../assets/photos/installation/build-dowels.jpg)
 
 <figure>
   <video src="../../video/journal/alpha-creating-pyramid-making-timelapse.mp4" poster="../../video/journal/alpha-creating-pyramid-making-timelapse.jpg" controls playsinline preload="metadata" style="width: 100%"></video>
@@ -76,4 +76,4 @@ Each pixel can take its own colour, which is what makes gradients, travelling li
 
 Without injecting power periodically along the line, 5 V string lights suffer voltage drop: setting all pixels to full white causes the furthest LEDs along the strand to fade into amber and yellow. Injecting power every 100 pixels keeps the voltage steady and colours true across the whole cloud.
 
-![White LEDs on the workbench without power injection, shifting from bright white to yellow along the strand](../../assets/photos/led-power-drop-yellowing.jpg)
+![White LEDs on the workbench without power injection, shifting from bright white to yellow along the strand](../../assets/photos/installation/led-power-drop-yellowing.jpg)
