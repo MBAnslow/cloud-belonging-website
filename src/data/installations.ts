@@ -41,7 +41,7 @@ export const installations: Installation[] = [
     slug: 'poetry',
     title: 'Poetry at Nuit de l’ENS',
     kicker: 'Nuit de l’ENS',
-    point: 'The same cloud, carried through the streets to the ENS, then used for a night of reading.',
+    point: 'Poetry articulates through a revised cloud. Carried through the streets to ENS.',
     place: 'École Normale Supérieure',
     date: 'November 2026',
     image: reading,
