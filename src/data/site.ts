@@ -26,7 +26,6 @@ export const site = {
 
 export const nav = [
   { href: '/installation/', label: 'Installation' },
-  { href: '/poetry/', label: 'Poetry' },
   { href: '/concept/', label: 'Concept' },
   { href: '/process/', label: 'Process' },
   { href: '/collaborate/', label: 'Collaborate' },
