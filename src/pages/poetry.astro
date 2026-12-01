@@ -1,0 +1,135 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHeader from '../components/PageHeader.astro';
+import Figure from '../components/Figure.astro';
+import MediaGallery from '../components/MediaGallery.astro';
+import { url } from '../lib/url';
+import reading from '../assets/photos/poetry/reading-microphone.jpg';
+import scrapbookMap from '../assets/photos/poetry/scrapbook-map.png';
+import carryAmyot from '../assets/photos/poetry/carry-amyot-lhomond.jpg';
+import zephirCar from '../assets/photos/poetry/zephir-car-lhomond.jpg';
+import zephirSmile from '../assets/photos/poetry/zephir-smile-car.jpg';
+import connectionStick from '../assets/photos/poetry/connection-stick-erasme.jpg';
+import carryUlm from '../assets/photos/poetry/carry-rue-ulm.jpg';
+import entrance from '../assets/photos/poetry/entrance-corridor.jpg';
+import insideBeckett from '../assets/photos/poetry/inside-salle-beckett.jpg';
+import outsideMichael from '../assets/photos/poetry/outside-room-michael.jpg';
+import outsideZephir from '../assets/photos/poetry/outside-beckett-zephir.jpg';
+import outsideZephir2 from '../assets/photos/poetry/outside-beckett-zephir-2.jpg';
+import setupRoom from '../assets/photos/poetry/ens-setup-8218.jpg';
+import setupPink from '../assets/photos/poetry/ens-setup-8220.jpg';
+import setupBlue from '../assets/photos/poetry/ens-setup-8224.jpg';
+import setupWindow from '../assets/photos/poetry/ens-setup-8243.jpg';
+import setupBoard from '../assets/photos/poetry/ens-setup-8269.jpg';
+
+const carry = [
+  { image: carryAmyot, alt: 'Two people carrying the cloud on a pole across a junction from Rue Amyot onto Rue Lhomond, in front of an École Normale Supérieure building.', caption: 'From Rue Amyot onto Rue Lhomond.' },
+  { image: zephirCar, alt: 'Zéphir carrying the cloud along Rue Lhomond at night, with a car behind.', caption: 'Along Rue Lhomond.' },
+  { image: zephirSmile, alt: 'Zéphir smiling as he carries the cloud on his shoulder along the street at night.', caption: 'On the way.' },
+  { image: connectionStick, alt: 'The cloud carried on a pole along Rue Erasme at night.', caption: 'Rue Erasme.' },
+  { image: carryUlm, alt: 'Carrying the cloud up the steps of a building on Rue d’Ulm.', caption: 'Into the building on Rue d’Ulm.' },
+  { image: entrance, alt: 'Zéphir and Michael in the entrance corridor at ENS, Rue d’Ulm, with a screen behind them and the cloud carried between them.', caption: 'The entrance corridor.' },
+  { image: insideBeckett, alt: 'Carrying the cloud through a doorway inside Salle Beckett.', caption: 'Inside Salle Beckett.' },
+  { image: outsideMichael, alt: 'Michael outside Salle Beckett, holding the pole the cloud hangs from.', caption: 'Outside Salle Beckett.' },
+  { image: outsideZephir, alt: 'Zéphir outside Salle Beckett with the cloud on the carrying pole.', caption: 'At the door of the room.' },
+  { image: outsideZephir2, alt: 'Zéphir holding the carrying pole up outside Salle Beckett.', caption: 'The pole, at the door.' },
+];
+
+const setup = [
+  { image: setupRoom, alt: 'Zéphir adjusting a light in a bright room at ENS, with the unlit cloud resting on a table to the right.', caption: 'Setting up the room.' },
+  { image: setupPink, alt: 'Zéphir reaching up to a lighting stand beside the cloud, which is glowing pink.', caption: 'The cloud lit pink.' },
+  { image: setupBlue, alt: 'The cloud glowing blue beneath a boom arm, with Zéphir standing behind it.', caption: 'The cloud lit blue.' },
+  { image: setupWindow, alt: 'The cloud glowing red, seen through a window at night beside a bare tree and courtyard tables.', caption: 'Seen from outside.' },
+  { image: setupBoard, alt: 'A blackboard in the room with @cloudfullness.studio written in chalk.', caption: 'On the blackboard.' },
+];
+---
+
+<Base theme="night" title="Poetry" description="Poetry, the Cloudfulness installation at École Normale Supérieure for Nuit de Ténèbre, the night that replaced the cancelled La Nuit Lumière.">
+  <PageHeader
+    eyebrow="The installation"
+    image={reading}
+    imageAlt="Someone reading from a phone into a microphone, lit red, with the cloud glowing behind them."
+    title="Poetry"
+    lede="Cloudfulness at École Normale Supérieure, shown for Nuit de Ténèbre."
+  >
+    <p class="status">
+      <span class="dot" aria-hidden="true"></span>
+      <span>Nuit de Ténèbre took the place of La Nuit Lumière, which was cancelled.</span>
+    </p>
+  </PageHeader>
+
+  <section class="section dark">
+    <div class="wrap measure">
+      <p class="eyebrow reveal">At ENS</p>
+      <h2 class="reveal">A night in place of another</h2>
+      <p class="lede reveal">
+        La Nuit Lumière was cancelled, and with it the presentation of <em>Cloudfulness</em> that had been attached to the night. Nuit de Ténèbre was organised in its place, and the installation was shown there under the name Poetry.
+      </p>
+      <p class="reveal">
+        The pilot, built and tested in July 2026, is documented on the <a href={url('/installation/')}>installation</a> page.
+      </p>
+    </div>
+  </section>
+
+  <section class="section dark carry" id="carry">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">Carrying the cloud</p>
+        <h2>From Sony CSL to Salle Beckett</h2>
+        <p class="lede measure">
+          We used a martial arts staff to balance the cloud between Michael Anslow and Zéphir Lorne as we walked from Sony CSL to the École Normale Supérieure Ulm buildings. We had to make way for cars passing by. Sébastien Marino, communication and branding manager at Sony CSL, took photos along the way.
+        </p>
+      </div>
+      <Figure
+        src={scrapbookMap}
+        alt="A hand-drawn map of the ENS neighbourhood with photographs of the cloud being carried pinned along the route from Sony CSL to École Normale Supérieure and Salle Beckett."
+        caption="The carry, placed on a map of the neighbourhood."
+        widths={[700, 1100, 1448]}
+        sizes="(min-width: 72rem) 64rem, 100vw"
+        class="map reveal"
+      />
+      <MediaGallery items={carry} title="On the way" description="The same walk, photograph by photograph." class="reveal" />
+    </div>
+  </section>
+
+  <section class="section dark setup" id="setup">
+    <div class="wrap">
+      <div class="section-head reveal">
+        <p class="eyebrow">At ENS</p>
+        <h2>Setting up the room</h2>
+      </div>
+      <MediaGallery items={setup} title="ENS setup" description="Preparing the room for the night." class="reveal" />
+    </div>
+  </section>
+</Base>
+
+<style>
+  .status {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin-top: 1.5rem;
+    color: var(--ink-soft);
+  }
+  .dot {
+    width: 0.55rem;
+    height: 0.55rem;
+    border-radius: 50%;
+    background: var(--dusk);
+    flex: none;
+  }
+  .measure {
+    max-width: 42rem;
+  }
+  .measure h2 {
+    margin-bottom: 1rem;
+  }
+  .setup .section-head,
+  .carry .section-head {
+    max-width: 42rem;
+    margin-bottom: 2rem;
+  }
+  :global(figure.fig.map) {
+    margin-bottom: 3rem;
+  }
+</style>
