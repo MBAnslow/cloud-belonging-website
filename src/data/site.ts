@@ -5,6 +5,10 @@ export const site = {
     'A research-creation project documenting the concept, process and construction of a breathing cloud installation — and an invitation to explore belonging through art.',
   // Leave empty until the team agrees on a public contact address.
   contactEmail: '',
+  instagram: {
+    handle: 'cloudfulness.studio',
+    url: 'https://www.instagram.com/cloudfulness.studio/',
+  },
   team: [
     {
       name: 'Zéphir Lorne',
