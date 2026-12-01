@@ -106,6 +106,8 @@ for (const p of photos) {
     fill: #ff8a6e;
   }
   .scroll :global(.target-ring) {
+    fill: #ff8a6e;
+    stroke: none;
     transform-box: fill-box;
     transform-origin: center;
   }
@@ -118,14 +120,15 @@ for (const p of photos) {
   @keyframes carry-map-ring {
     from {
       opacity: 0;
-      transform: scale(0.6);
+      transform: scale(0.18);
     }
-    25% {
-      opacity: 0.9;
+    18% {
+      opacity: 0.95;
+      transform: scale(0.45);
     }
     to {
       opacity: 0;
-      transform: scale(3);
+      transform: scale(2.6);
     }
   }
   @keyframes carry-map-walk {
