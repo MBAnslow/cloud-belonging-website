@@ -48,7 +48,7 @@ export const installations: Installation[] = [
     imageAlt: 'Someone reading from a phone into a microphone, lit red, with the cloud glowing behind them.',
     tone: '#ff6a5c',
     seed: 9,
-    wash: { top: '236 231 232', topAlpha: 0.09, mid: '51 27 22', midAlpha: 0.64, end: '229 36 11', endAlpha: 0.19, fade: '68%' },
+    wash: { top: '236 231 232', topAlpha: 0.09, mid: '51 27 22', midAlpha: 0.64, end: '229 36 11', endAlpha: 0.11, fade: '68%' },
   },
 ];
 
