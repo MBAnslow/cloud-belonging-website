@@ -1,0 +1,257 @@
+---
+import CloudFrame from './CloudFrame.astro';
+import { url } from '../lib/url';
+import type { Installation } from '../data/installations';
+
+interface Props {
+  installation: Installation;
+  index: number;
+}
+
+const { installation: item, index } = Astro.props;
+const numerals = ['I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X'];
+const miniMaps = import.meta.glob<string>('../assets/maps/mini-*.svg', { query: '?raw', import: 'default', eager: true });
+const miniMap = miniMaps[`../assets/maps/mini-${item.slug}.svg`];
+const { wash } = item;
+const washVars = `--wash-1:${wash.top};--wash-1-alpha:${wash.topAlpha};--wash-2:${wash.mid};--wash-2-alpha:${wash.midAlpha};--wash-3:${wash.end};--wash-3-alpha:${wash.endAlpha};--wash-fade:${wash.fade}`;
+---
+
+<a
+  class="install-card reveal"
+  href={url(`/installations/${item.slug}/`)}
+  style={`--tone:${item.tone};${washVars};transition-delay:${index * 0.12}s`}
+>
+  <span class="card-glow" aria-hidden="true"></span>
+  {miniMap && <span class="card-map" aria-hidden="true" set:html={miniMap} />}
+  <div class="card-head">
+    <span class="card-wash" aria-hidden="true"></span>
+    <div class="card-media">
+      <span class="card-numeral" aria-hidden="true">{numerals[index] ?? index + 1}</span>
+      <CloudFrame
+        src={item.image}
+        alt={item.imageAlt}
+        widths={[500, 800, 1100]}
+        sizes="(min-width: 60rem) 32rem, 90vw"
+        seed={item.seed}
+        loading="eager"
+        class="card-photo"
+      />
+    </div>
+    <p class="card-kicker">{item.kicker}</p>
+  </div>
+  <div class="card-body">
+    <h2 class="card-title">{item.title}</h2>
+    <p class="card-point">{item.point}</p>
+    <p class="card-meta">
+      <span>{item.place}</span>
+      <span class="card-dot" aria-hidden="true"></span>
+      <span>{item.date}</span>
+    </p>
+    <span class="card-cta">See the installation <span class="card-arrow" aria-hidden="true">→</span></span>
+  </div>
+</a>
+
+<style>
+  .install-card {
+    --tone: #f6b89c;
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    border-radius: calc(var(--radius) * 1.4);
+    border: 1px solid var(--line);
+    background: linear-gradient(180deg, rgb(255 255 255 / var(--card-sheen, 0.045)), rgb(255 255 255 / 0.012));
+    color: inherit;
+    text-decoration: none;
+    transition:
+      opacity 0.9s ease,
+      transform 0.6s cubic-bezier(0.2, 0.7, 0.2, 1),
+      border-color 0.5s ease;
+  }
+  .card-glow {
+    position: absolute;
+    inset: auto 15% -30% 15%;
+    height: 50%;
+    z-index: -1;
+    border-radius: 50%;
+    background: color-mix(in srgb, var(--tone) var(--card-glow, 7%), transparent);
+    filter: blur(60px);
+    opacity: 0;
+    transition: opacity 0.6s ease;
+    pointer-events: none;
+  }
+  .card-map {
+    position: absolute;
+    right: -1.5rem;
+    bottom: -1.5rem;
+    z-index: -1;
+    width: 16rem;
+    aspect-ratio: 1;
+    color: color-mix(in srgb, var(--ink) 11%, transparent);
+    -webkit-mask-image: radial-gradient(circle at 55% 55%, #000 15%, transparent 62%);
+    mask-image: radial-gradient(circle at 55% 55%, #000 15%, transparent 62%);
+    transition: color 0.6s ease;
+    pointer-events: none;
+  }
+  .card-map :global(svg) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  .card-map :global(.mini-venue) {
+    fill: color-mix(in srgb, var(--tone) 60%, transparent);
+  }
+  .card-map :global(.mini-ring) {
+    stroke: color-mix(in srgb, var(--tone) 35%, transparent);
+  }
+  .card-map :global(.mini-route) {
+    stroke: color-mix(in srgb, var(--tone) 40%, transparent);
+  }
+  .card-head {
+    position: relative;
+  }
+  .card-wash {
+    position: absolute;
+    inset: 0;
+    z-index: 0;
+    background: linear-gradient(
+      to bottom,
+      rgb(var(--wash-1, 246 184 156) / var(--wash-1-alpha, 0.55)) 0%,
+      rgb(var(--wash-2, 120 110 190) / var(--wash-2-alpha, 0.35)) 40%,
+      rgb(var(--wash-3, 11 16 38) / var(--wash-3-alpha, 0.15)) var(--wash-fade, 68%),
+      rgb(var(--wash-3, 11 16 38) / 0) 100%
+    );
+    pointer-events: none;
+  }
+  .card-media {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    place-items: center;
+    padding: clamp(1.75rem, 4vw, 2.75rem) clamp(1.25rem, 4vw, 2.5rem) 0.5rem;
+  }
+  .card-numeral {
+    position: absolute;
+    top: 1rem;
+    left: 1.4rem;
+    z-index: 3;
+    font-family: var(--font-display);
+    font-size: clamp(2.6rem, 2rem + 2vw, 3.6rem);
+    font-weight: 300;
+    font-style: italic;
+    line-height: 1;
+    color: color-mix(in srgb, var(--tone) 70%, transparent);
+    letter-spacing: -0.02em;
+  }
+  .install-card :global(.card-photo) {
+    width: 100%;
+    max-width: 30rem;
+    transition: transform 0.9s cubic-bezier(0.2, 0.7, 0.2, 1), opacity 0.45s ease;
+  }
+  .install-card :global(.card-photo img.main) {
+    aspect-ratio: 4 / 3;
+    object-fit: cover;
+  }
+  .card-body {
+    display: grid;
+    align-content: start;
+    gap: 0.7rem;
+    padding: 0.4rem clamp(1.4rem, 3.5vw, 2.25rem) clamp(1.6rem, 3.5vw, 2.25rem);
+  }
+  .card-kicker {
+    position: relative;
+    z-index: 1;
+    margin: 0;
+    padding: 0.35rem clamp(1.4rem, 3.5vw, 2.25rem) 0.5rem;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--tone);
+  }
+  .card-title {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(2rem, 1.5rem + 1.6vw, 2.8rem);
+    font-weight: 350;
+    line-height: 1.05;
+    letter-spacing: -0.015em;
+  }
+  .card-point {
+    margin: 0;
+    max-width: 34ch;
+    font-size: 1.05rem;
+    line-height: 1.55;
+    color: var(--ink-soft);
+  }
+  .card-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.6rem;
+    margin: 0.4rem 0 0;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+  .card-dot {
+    width: 0.3rem;
+    height: 0.3rem;
+    border-radius: 50%;
+    background: currentColor;
+    opacity: 0.7;
+  }
+  .card-cta {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    width: fit-content;
+    margin-top: 0.9rem;
+    padding-bottom: 0.2rem;
+    font-size: 0.92rem;
+    font-weight: 500;
+    border-bottom: 1px solid color-mix(in srgb, var(--tone) 55%, transparent);
+  }
+  .card-arrow {
+    display: inline-block;
+    transition: transform 0.4s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+
+  .install-card:hover,
+  .install-card:focus-visible {
+    transform: translateY(-6px);
+    border-color: color-mix(in srgb, var(--tone) 45%, transparent);
+  }
+  .install-card:hover .card-glow,
+  .install-card:focus-visible .card-glow {
+    opacity: 1;
+  }
+  .install-card:hover .card-map,
+  .install-card:focus-visible .card-map {
+    color: color-mix(in srgb, var(--ink) 20%, transparent);
+  }
+  .install-card:hover :global(.card-photo),
+  .install-card:focus-visible :global(.card-photo) {
+    transform: scale(1.04);
+  }
+  .install-card:hover .card-arrow,
+  .install-card:focus-visible .card-arrow {
+    transform: translateX(5px);
+  }
+  .install-card:focus-visible {
+    outline: 2px solid var(--tone);
+    outline-offset: 4px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .install-card,
+    .install-card :global(.card-photo),
+    .card-arrow,
+    .card-map {
+      transition: none;
+    }
+    .install-card:hover,
+    .install-card:focus-visible {
+      transform: none;
+    }
+  }
+</style>

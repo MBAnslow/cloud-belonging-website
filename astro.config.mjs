@@ -39,7 +39,9 @@ export default defineConfig({
   base: BASE || '/',
   redirects: {
     '/belonging': `${BASE}/concept/`,
-    '/alpha': `${BASE}/installation/#alpha`,
+    '/alpha': `${BASE}/installations/cloud-interbeing/#alpha`,
+    '/installation': `${BASE}/installations/cloud-interbeing/`,
+    '/poetry': `${BASE}/installations/poetry/`,
     '/toolkit': `${BASE}/collaborate/`,
   },
   vite: {

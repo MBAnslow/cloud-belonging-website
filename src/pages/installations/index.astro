@@ -1,0 +1,263 @@
+---
+import Base from '../../layouts/Base.astro';
+import InstallationCard from '../../components/InstallationCard.astro';
+import { installations, nextInstallation } from '../../data/installations';
+---
+
+<Base theme="night" title="Installations" description="Each time the Cloudfulness cloud is hung somewhere new, it becomes its own installation. Choose one to see how it went.">
+  <section class="installations">
+    <div class="sky" aria-hidden="true"></div>
+    <div class="wrap">
+      <header class="installations-head reveal">
+        <h1 class="eyebrow ruled">Installations</h1>
+      </header>
+
+      <div class="cards">
+        {installations.map((installation, index) => <InstallationCard installation={installation} index={index} />)}
+      </div>
+
+      {
+        nextInstallation && (
+          <aside class="next reveal">
+            <svg class="next-mark" viewBox="80 290 900 480" aria-hidden="true">
+              <path
+                fill="none"
+                stroke="currentColor"
+                stroke-width="14"
+                stroke-linecap="round"
+                d="M870 745C640 650 420 760 190 735C90 720 80 560 250 528C265 470 330 440 410 452C460 300 720 290 780 515C900 470 1000 610 850 705"
+              />
+            </svg>
+            <div class="next-copy">
+              <p class="next-label">{nextInstallation.label}</p>
+              <p class="next-date">{nextInstallation.date}</p>
+            </div>
+            <p class="next-text">{nextInstallation.text}</p>
+          </aside>
+        )
+      }
+    </div>
+  </section>
+</Base>
+
+<style>
+  .installations {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    padding-block: clamp(7rem, 12vw, 9.5rem) clamp(4rem, 8vw, 6.5rem);
+    --sky-1: 135 124 190;
+    --sky-1-alpha: 0.26;
+    --sky-1-x: 18%;
+    --sky-1-y: 8%;
+    --sky-2: 248 169 140;
+    --sky-2-alpha: 0.05;
+    --sky-2-x: 86%;
+    --sky-2-y: 18%;
+    --sky-wash: 27 34 80;
+    --sky-wash-alpha: 0.6;
+    --wash-1: 246 184 156;
+    --wash-1-alpha: 0.55;
+    --wash-2: 120 110 190;
+    --wash-2-alpha: 0.35;
+    --wash-3: 11 16 38;
+    --wash-3-alpha: 0.15;
+    --wash-fade: 68%;
+    --card-sheen: 0.045;
+    --card-glow: 7%;
+  }
+  .sky {
+    position: absolute;
+    inset: 0 0 auto;
+    height: 46rem;
+    z-index: -1;
+    background:
+      radial-gradient(48rem 26rem at var(--sky-1-x) var(--sky-1-y), rgb(var(--sky-1) / var(--sky-1-alpha)), transparent 70%),
+      radial-gradient(40rem 24rem at var(--sky-2-x) var(--sky-2-y), rgb(var(--sky-2) / var(--sky-2-alpha)), transparent 70%),
+      linear-gradient(180deg, rgb(var(--sky-wash) / var(--sky-wash-alpha)), transparent);
+    pointer-events: none;
+  }
+  .installations-head {
+    margin-bottom: clamp(1.75rem, 4vw, 2.75rem);
+  }
+  .installations-head h1 {
+    margin: 0;
+  }
+  .cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 25rem), 1fr));
+    gap: clamp(1.25rem, 3vw, 2.25rem);
+    align-items: stretch;
+  }
+  .next {
+    display: grid;
+    grid-template-columns: auto auto 1fr;
+    align-items: center;
+    gap: clamp(1rem, 3vw, 2rem);
+    margin-top: clamp(1.25rem, 3vw, 2.25rem);
+    padding: clamp(1.25rem, 3vw, 1.75rem) clamp(1.4rem, 3.5vw, 2.25rem);
+    border: 1px dashed rgb(236 238 251 / 0.22);
+    border-radius: calc(var(--radius) * 1.4);
+    background: rgb(255 255 255 / 0.02);
+  }
+  .next-mark {
+    width: clamp(3.5rem, 6vw, 4.75rem);
+    height: auto;
+    color: var(--ink-faint);
+    opacity: 0.7;
+  }
+  .next-copy {
+    display: grid;
+    gap: 0.2rem;
+  }
+  .next-label {
+    margin: 0;
+    font-size: 0.78rem;
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: var(--ink-faint);
+  }
+  .next-date {
+    margin: 0;
+    font-family: var(--font-display);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2rem);
+    font-weight: 350;
+    line-height: 1.1;
+  }
+  .next-text {
+    margin: 0;
+    color: var(--ink-soft);
+    justify-self: end;
+    text-align: right;
+  }
+  @media (max-width: 700px) {
+    .next {
+      grid-template-columns: auto 1fr;
+    }
+    .next-text {
+      grid-column: 1 / -1;
+      justify-self: start;
+      text-align: left;
+    }
+  }
+</style>
+
+<script>
+  const params = new URLSearchParams(location.search);
+  if (params.has('card-debug')) {
+    const root = document.querySelector<HTMLElement>('.installations')!;
+    const rgb = (hex: string) => {
+      const n = parseInt(hex.slice(1), 16);
+      return `${(n >> 16) & 255} ${(n >> 8) & 255} ${n & 255}`;
+    };
+    const hex = (triplet: string) =>
+      '#' +
+      triplet
+        .split(' ')
+        .map((v) => Number(v).toString(16).padStart(2, '0'))
+        .join('');
+    const readFrom = (el: HTMLElement, name: string) => getComputedStyle(el).getPropertyValue(name).trim();
+
+    const sky: { name: string; label: string; kind: 'color' | 'range'; min?: number; max?: number; step?: number }[] = [
+      { name: '--sky-1', label: 'Left glow colour', kind: 'color' },
+      { name: '--sky-1-alpha', label: 'Left glow strength', kind: 'range', min: 0, max: 1, step: 0.01 },
+      { name: '--sky-1-x', label: 'Left glow across (%)', kind: 'range', min: 0, max: 100, step: 1 },
+      { name: '--sky-1-y', label: 'Left glow down (%)', kind: 'range', min: 0, max: 100, step: 1 },
+      { name: '--sky-2', label: 'Right glow colour', kind: 'color' },
+      { name: '--sky-2-alpha', label: 'Right glow strength', kind: 'range', min: 0, max: 1, step: 0.01 },
+      { name: '--sky-2-x', label: 'Right glow across (%)', kind: 'range', min: 0, max: 100, step: 1 },
+      { name: '--sky-2-y', label: 'Right glow down (%)', kind: 'range', min: 0, max: 100, step: 1 },
+      { name: '--sky-wash', label: 'Top wash colour', kind: 'color' },
+      { name: '--sky-wash-alpha', label: 'Top wash strength', kind: 'range', min: 0, max: 1, step: 0.01 },
+    ];
+    const cardControls: { name: string; label: string; kind: 'color' | 'range'; min?: number; max?: number; step?: number }[] = [
+      { name: '--wash-1', label: 'Colour at the top', kind: 'color' },
+      { name: '--wash-1-alpha', label: 'Top strength', kind: 'range', min: 0, max: 1, step: 0.01 },
+      { name: '--wash-2', label: 'Middle colour', kind: 'color' },
+      { name: '--wash-2-alpha', label: 'Middle strength', kind: 'range', min: 0, max: 1, step: 0.01 },
+      { name: '--wash-3', label: 'Colour at the title', kind: 'color' },
+      { name: '--wash-3-alpha', label: 'Title strength', kind: 'range', min: 0, max: 1, step: 0.01 },
+      { name: '--wash-fade', label: 'Last colour fades out from (%)', kind: 'range', min: 40, max: 95, step: 1 },
+    ];
+    const shared: { name: string; label: string; kind: 'color' | 'range'; min?: number; max?: number; step?: number }[] = [
+      { name: '--card-sheen', label: 'Card sheen', kind: 'range', min: 0, max: 0.2, step: 0.005 },
+      { name: '--card-glow', label: 'Hover glow (%)', kind: 'range', min: 0, max: 40, step: 1 },
+    ];
+
+    const cards = [...document.querySelectorAll<HTMLElement>('.install-card')];
+    let current = cards[0];
+
+    const field = (c: (typeof sky)[number], source: HTMLElement) => {
+      const currentValue = readFrom(source, c.name).replace('%', '');
+      const input =
+        c.kind === 'color'
+          ? `<input type="color" name="${c.name}" value="${hex(currentValue)}">`
+          : `<input type="range" name="${c.name}" min="${c.min}" max="${c.max}" step="${c.step}" value="${currentValue}"><output>${currentValue}</output>`;
+      return `<label data-target="${source === root ? 'shared' : 'card'}">${c.label}<span>${input}</span></label>`;
+    };
+
+    const panel = document.createElement('div');
+    panel.className = 'card-debug';
+    panel.innerHTML =
+      `<strong>Gradients</strong>` +
+      sky.map((c) => field(c, root)).join('') +
+      `<label>Project<select name="card">${cards
+        .map((card, i) => `<option value="${i}">${card.querySelector('.card-title')?.textContent ?? `Card ${i + 1}`}</option>`)
+        .join('')}</select></label>` +
+      `<div class="card-fields">${cardControls.map((c) => field(c, current)).join('')}</div>` +
+      shared.map((c) => field(c, root)).join('') +
+      `<button type="button">Copy values</button>`;
+
+    const loadCard = (card: HTMLElement) => {
+      current = card;
+      cards.forEach((c) => c.style.removeProperty('outline'));
+      card.style.outline = '2px solid #fff';
+      panel.querySelectorAll<HTMLElement>('.card-fields label').forEach((label, i) => {
+        const control = cardControls[i];
+        const input = label.querySelector('input')!;
+        const value = readFrom(card, control.name).replace('%', '');
+        input.value = control.kind === 'color' ? hex(value) : value;
+        const output = input.nextElementSibling;
+        if (output) output.textContent = value;
+      });
+    };
+
+    panel.addEventListener('input', (e) => {
+      const input = e.target as HTMLInputElement;
+      if (input.name === 'card') return;
+      const percent = input.name.endsWith('-x') || input.name.endsWith('-y') || input.name === '--card-glow' || input.name === '--wash-fade';
+      const value = input.type === 'color' ? rgb(input.value) : percent ? `${input.value}%` : input.value;
+      const onCard = cardControls.some((c) => c.name === input.name);
+      (onCard ? current : root).style.setProperty(input.name, value);
+      const output = input.nextElementSibling;
+      if (output && output.tagName === 'OUTPUT') output.textContent = input.value;
+    });
+    panel.querySelector('select')!.addEventListener('change', (e) => loadCard(cards[Number((e.target as HTMLSelectElement).value)]));
+    loadCard(current);
+
+    panel.querySelector('button')!.addEventListener('click', async (e) => {
+      const values = {
+        sky: Object.fromEntries(sky.map((c) => [c.name, readFrom(root, c.name)])),
+        shared: Object.fromEntries(shared.map((c) => [c.name, readFrom(root, c.name)])),
+        cards: Object.fromEntries(
+          cards.map((card) => [
+            card.querySelector('.card-title')?.textContent ?? '',
+            Object.fromEntries(cardControls.map((c) => [c.name, readFrom(card, c.name)])),
+          ]),
+        ),
+      };
+      await navigator.clipboard.writeText(JSON.stringify(values, null, 2));
+      (e.target as HTMLButtonElement).textContent = 'Copied';
+    });
+
+    Object.assign(panel.style, {
+      position: 'fixed', right: '1rem', bottom: '1rem', zIndex: '9999', width: '19rem', maxHeight: '80vh', overflow: 'auto',
+      padding: '0.9rem 1rem', display: 'grid', gap: '0.55rem', font: '12px/1.3 system-ui, sans-serif', color: '#111',
+      background: 'rgba(255,255,255,0.94)', border: '1px solid #ccc', borderRadius: '8px', boxShadow: '0 6px 24px rgba(0,0,0,0.15)',
+    });
+    panel.querySelectorAll('label').forEach((l) => Object.assign((l as HTMLElement).style, { display: 'grid', gap: '0.2rem' }));
+    panel.querySelectorAll('label span').forEach((s) => Object.assign((s as HTMLElement).style, { display: 'flex', gap: '0.5rem', alignItems: 'center' }));
+    panel.querySelectorAll('input[type="range"]').forEach((i) => ((i as HTMLElement).style.flex = '1'));
+    document.body.append(panel);
+  }
+</script>

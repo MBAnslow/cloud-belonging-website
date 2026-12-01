@@ -1,66 +1,65 @@
 ---
-import { url } from '../lib/url';
-import Base from '../layouts/Base.astro';
-import PageHeader from '../components/PageHeader.astro';
-import BreathChart from '../components/BreathChart.astro';
-import Figure from '../components/Figure.astro';
-import insideStruts from '../assets/journal/post-alpha/inside-pyramid-leds-struts.jpg';
-import layersShowing from '../assets/journal/post-alpha/different-layers-showing.jpg';
-import thickWadding from '../assets/journal/post-alpha/thick-wadding.jpg';
-import betterBuck from '../assets/journal/post-alpha/better-buck-converter-different-controller.jpg';
-import MediaGallery, { type GalleryItem } from '../components/MediaGallery.astro';
+import { url } from '../../lib/url';
+import Base from '../../layouts/Base.astro';
+import PageHeader from '../../components/PageHeader.astro';
+import BreathChart from '../../components/BreathChart.astro';
+import Figure from '../../components/Figure.astro';
+import insideStruts from '../../assets/journal/post-alpha/inside-pyramid-leds-struts.jpg';
+import layersShowing from '../../assets/journal/post-alpha/different-layers-showing.jpg';
+import thickWadding from '../../assets/journal/post-alpha/thick-wadding.jpg';
+import betterBuck from '../../assets/journal/post-alpha/better-buck-converter-different-controller.jpg';
+import MediaGallery, { type GalleryItem } from '../../components/MediaGallery.astro';
+import beltSketch from '../../assets/photos/installation/belt-sketch.jpg';
+import beltElectronics from '../../assets/photos/installation/belt-electronics.jpg';
+import jacketPocketDevice from '../../assets/journal/2026-06-12-a-belt-that-listens/cloud-jacket-pocket-device.jpg';
+import printedJoints from '../../assets/journal/2026-07-17-printing-a-frame/pyramid-3d-joints-printed.jpg';
+import pyramidFrameMaking from '../../assets/journal/2026-07-22-a-pyramid-of-light/pyramid-frame-making.jpg';
+import pyramidMeshAbove from '../../assets/journal/2026-07-22-a-pyramid-of-light/pyramid-mwith-mesh-from-above.jpg';
+import ledPowerDrop from '../../assets/photos/installation/led-power-drop-yellowing.jpg';
 
-import beltSketch from '../assets/photos/installation/belt-sketch.jpg';
-import beltElectronics from '../assets/photos/installation/belt-electronics.jpg';
-import jacketPocketDevice from '../assets/journal/2026-06-12-a-belt-that-listens/cloud-jacket-pocket-device.jpg';
-import printedJoints from '../assets/journal/2026-07-17-printing-a-frame/pyramid-3d-joints-printed.jpg';
-import pyramidFrameMaking from '../assets/journal/2026-07-22-a-pyramid-of-light/pyramid-frame-making.jpg';
-import pyramidMeshAbove from '../assets/journal/2026-07-22-a-pyramid-of-light/pyramid-mwith-mesh-from-above.jpg';
-import ledPowerDrop from '../assets/photos/installation/led-power-drop-yellowing.jpg';
-
-import cloudTeapotPedestal from '../assets/photos/installation/cloud-teapot-pedestal.png';
-import cloudMaterials from '../assets/photos/installation/cloud-materials.jpg';
-import ledLightingDiagram from '../assets/photos/installation/led-light-probes-diagram.jpg';
-import swSimulator from '../assets/software/simulator.png';
-import swMapping from '../assets/software/mapping.png';
-import swSkyTimeline from '../assets/software/simulator-sky-timeline.png';
-import swLightning from '../assets/software/simulator-lightning.png';
-import swSamples from '../assets/software/samples.png';
-import swPads from '../assets/software/pads.png';
-import teaFront from '../assets/alpha/tea-front.jpg';
-import pinkPurpleBlue from '../assets/alpha/pink-purple-blue.jpg';
-import cloudRoom from '../assets/alpha/cloud-room.jpg';
-import zephirTeaBlue from '../assets/alpha/zephir-tea-blue.jpg';
-import visitorsUnderCloud from '../assets/alpha/visitors-under-cloud.jpg';
-import workshopFisheye from '../assets/alpha/workshop-fisheye.jpg';
-import wholeRoom from '../assets/alpha/whole-room.jpg';
-import selfie from '../assets/alpha/selfie.jpg';
-import zephirHug from '../assets/alpha/zephir-hug.jpg';
-import zephirLyingUnder from '../assets/alpha/zephir-lying-under.jpg';
-import cloudInABag from '../assets/alpha/cloud-in-a-bag.jpg';
-import twoScreens from '../assets/alpha/two-screens.jpg';
-import touchdesignerBelts from '../assets/alpha/touchdesigner-belts.jpg';
-import prepWorkbench from '../assets/alpha/prep-workbench.jpg';
-import prepStuffing from '../assets/alpha/prep-stuffing.jpg';
-import prepStuffingDistant from '../assets/alpha/prep-stuffing-distant.jpg';
-import prepThumbsUp from '../assets/alpha/prep-thumbs-up.jpg';
-import prepArmScratches from '../assets/alpha/prep-arm-scratches.jpg';
-import elecController from '../assets/alpha/elec-controller.jpg';
-import elecBattery from '../assets/alpha/elec-battery.jpg';
-import elecBuckConverter from '../assets/alpha/elec-buck-converter.jpg';
-import elecOverheating from '../assets/alpha/elec-overheating.jpg';
-import elecFanFix from '../assets/alpha/elec-fan-fix.jpg';
-import alphaPowerLedControl from '../assets/journal/2026-07-28-the-pilot-electronics/alpha_power_led_control.jpg';
-import buildDowels from '../assets/photos/installation/build-dowels.jpg';
-import buildPyramidCourtyard from '../assets/photos/installation/build-pyramid-courtyard.jpg';
-import buildLedCloud from '../assets/photos/installation/build-led-cloud.jpg';
-import ledsInsideFrame from '../assets/journal/2026-07-22-a-pyramid-of-light/led-mapping-starting-inside-frame.jpg';
-import puttingInLeds from '../assets/journal/2026-07-22-a-pyramid-of-light/alpha-puttin-in-leds.jpg';
-import buildSkewersMesh from '../assets/photos/installation/build-skewers-mesh.jpg';
-import buildShell from '../assets/photos/installation/build-shell.jpg';
-import buildThermal from '../assets/photos/installation/build-thermal.jpg';
-import buildStuffing from '../assets/photos/installation/build-stuffing.jpg';
-import pullingCottonThrough from '../assets/journal/2026-05-23-stuffing-the-mesh/first-mesh-play-cotton-stuffing.jpg';
+import cloudTeapotPedestal from '../../assets/photos/installation/cloud-teapot-pedestal.png';
+import cloudMaterials from '../../assets/photos/installation/cloud-materials.jpg';
+import ledLightingDiagram from '../../assets/photos/installation/led-light-probes-diagram.jpg';
+import swSimulator from '../../assets/software/simulator.png';
+import swMapping from '../../assets/software/mapping.png';
+import swSkyTimeline from '../../assets/software/simulator-sky-timeline.png';
+import swLightning from '../../assets/software/simulator-lightning.png';
+import swSamples from '../../assets/software/samples.png';
+import swPads from '../../assets/software/pads.png';
+import teaFront from '../../assets/alpha/tea-front.jpg';
+import pinkPurpleBlue from '../../assets/alpha/pink-purple-blue.jpg';
+import cloudRoom from '../../assets/alpha/cloud-room.jpg';
+import zephirTeaBlue from '../../assets/alpha/zephir-tea-blue.jpg';
+import visitorsUnderCloud from '../../assets/alpha/visitors-under-cloud.jpg';
+import workshopFisheye from '../../assets/alpha/workshop-fisheye.jpg';
+import wholeRoom from '../../assets/alpha/whole-room.jpg';
+import selfie from '../../assets/alpha/selfie.jpg';
+import zephirHug from '../../assets/alpha/zephir-hug.jpg';
+import zephirLyingUnder from '../../assets/alpha/zephir-lying-under.jpg';
+import cloudInABag from '../../assets/alpha/cloud-in-a-bag.jpg';
+import twoScreens from '../../assets/alpha/two-screens.jpg';
+import touchdesignerBelts from '../../assets/alpha/touchdesigner-belts.jpg';
+import prepWorkbench from '../../assets/alpha/prep-workbench.jpg';
+import prepStuffing from '../../assets/alpha/prep-stuffing.jpg';
+import prepStuffingDistant from '../../assets/alpha/prep-stuffing-distant.jpg';
+import prepThumbsUp from '../../assets/alpha/prep-thumbs-up.jpg';
+import prepArmScratches from '../../assets/alpha/prep-arm-scratches.jpg';
+import elecController from '../../assets/alpha/elec-controller.jpg';
+import elecBattery from '../../assets/alpha/elec-battery.jpg';
+import elecBuckConverter from '../../assets/alpha/elec-buck-converter.jpg';
+import elecOverheating from '../../assets/alpha/elec-overheating.jpg';
+import elecFanFix from '../../assets/alpha/elec-fan-fix.jpg';
+import alphaPowerLedControl from '../../assets/journal/2026-07-28-the-pilot-electronics/alpha_power_led_control.jpg';
+import buildDowels from '../../assets/photos/installation/build-dowels.jpg';
+import buildPyramidCourtyard from '../../assets/photos/installation/build-pyramid-courtyard.jpg';
+import buildLedCloud from '../../assets/photos/installation/build-led-cloud.jpg';
+import ledsInsideFrame from '../../assets/journal/2026-07-22-a-pyramid-of-light/led-mapping-starting-inside-frame.jpg';
+import puttingInLeds from '../../assets/journal/2026-07-22-a-pyramid-of-light/alpha-puttin-in-leds.jpg';
+import buildSkewersMesh from '../../assets/photos/installation/build-skewers-mesh.jpg';
+import buildShell from '../../assets/photos/installation/build-shell.jpg';
+import buildThermal from '../../assets/photos/installation/build-thermal.jpg';
+import buildStuffing from '../../assets/photos/installation/build-stuffing.jpg';
+import pullingCottonThrough from '../../assets/journal/2026-05-23-stuffing-the-mesh/first-mesh-play-cotton-stuffing.jpg';
 
 const outerLayers = [
   {
@@ -268,9 +267,10 @@ const learned = [
 
 ---
 
-<Base theme="night" title="Installation" description="Cloudfulness, a breathing cloud installation about belonging to nature: the pilot on film, the people beneath it, fabrication and technical details.">
+<Base theme="night" title="Cloud Interbeing" description="Cloudfulness, a breathing cloud installation about belonging to nature: the pilot on film, the people beneath it, fabrication and technical details.">
   <PageHeader
-    eyebrow="The installation"
+    back={{ href: url('/installations/'), label: 'All installations' }}
+    eyebrow="The pilot · July 2026"
     image={teaFront}
     imageAlt="The pilot cloud glowing warm white above white sheets, with a small tea table beneath it."
     title="Cloud Interbeing"
@@ -282,7 +282,6 @@ const learned = [
       </span>
     </p>
   </PageHeader>
-
 
   <section class="section dark blend evening" id="alpha">
     <div class="phase-divider" id="alpha-start" aria-label="The pilot">
@@ -341,7 +340,7 @@ const learned = [
           <p>
             TouchDesigner processed signals from the breathing belts and sent them to our control software, which handled lighting, sound and breath responses. We adjusted the experience live while watching the screens and cloud together.
           </p>
-          <p><a href={url('/installation/#software')}>More about the software →</a></p>
+          <p><a href={url('/installations/cloud-interbeing/#software')}>More about the software →</a></p>
         </div>
       </div>
       <MediaGallery items={screens} title="The control desk" description="Breath waves on one screen, the sky on the other." class="reveal" />

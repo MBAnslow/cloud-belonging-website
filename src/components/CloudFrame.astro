@@ -1,7 +1,7 @@
 ---
 import { Image } from 'astro:assets';
 import type { ImageMetadata } from 'astro';
-import { cloudMasks, defaultTexture, fadeVars } from '../lib/cloudMask';
+import { cloudMasks, defaultTexture, fadeVars, type CloudTexture } from '../lib/cloudMask';
 
 interface Props {
   src: ImageMetadata;
@@ -11,16 +11,20 @@ interface Props {
   seed?: number;
   loading?: 'eager' | 'lazy';
   keep?: [number, number, number, number][];
+  /** Overrides for the cloud edge, fade and halo. Unset values keep the default. */
+  texture?: Partial<CloudTexture>;
   class?: string;
 }
 
-const { src, alt, widths = [600, 1000, 1400], sizes = '100vw', seed = 3, loading = 'lazy', keep = [], class: className } = Astro.props;
-const { mask, spill, halo } = cloudMasks(seed, keep);
+const { src, alt, widths = [600, 1000, 1400], sizes = '100vw', seed = 3, loading = 'lazy', keep = [], texture: textureOverride, class: className } = Astro.props;
+const texture = { ...defaultTexture, ...textureOverride };
+const { mask, spill, halo } = cloudMasks(seed, keep, texture);
 ---
 
 <div
   class:list={['cloud-frame', className]}
-  style={`--mask:${mask};--spill:${spill};--halo:${halo};${fadeVars(defaultTexture)}`}
+  style={`--mask:${mask};--spill:${spill};--halo:${halo};${fadeVars(texture)}`}
+  data-texture={JSON.stringify(texture)}
   data-seed={seed}
   data-keep={JSON.stringify(keep)}
   data-cloud-frame
@@ -75,7 +79,8 @@ const { mask, spill, halo } = cloudMasks(seed, keep);
 
   const params = new URLSearchParams(location.search);
   if (params.has('cloud-debug') && !document.querySelector('.cloud-debug')) {
-    const texture: CloudTexture = { ...defaultTexture };
+    const saved = document.querySelector<HTMLElement>('[data-texture]')?.dataset.texture;
+    const texture: CloudTexture = saved ? JSON.parse(saved) : { ...defaultTexture };
     const controls: [keyof CloudTexture, string, number, number, number][] = [
       ['grainScale', 'Edge grain size (low = zoomed in)', 0.05, 1.5, 0.01],
       ['grainAmount', 'Edge grain strength', 0, 1.5, 0.01],
@@ -152,17 +157,25 @@ const { mask, spill, halo } = cloudMasks(seed, keep);
     inset: calc(var(--halo-size) * -0.8) calc(var(--halo-size) * -1);
     z-index: -2;
     background: rgb(var(--halo-avg, 110 110 125) / var(--halo-opacity));
-    -webkit-mask: var(--halo) center / 100% 100% no-repeat;
-    mask: var(--halo) center / 100% 100% no-repeat;
+    -webkit-mask:
+      var(--halo) center / 100% 100% no-repeat,
+      radial-gradient(closest-side, #000 40%, transparent 92%);
+    -webkit-mask-composite: source-in;
+    mask:
+      var(--halo) center / 100% 100% no-repeat intersect,
+      radial-gradient(closest-side, #000 40%, transparent 92%);
     filter: blur(var(--halo-blur));
     pointer-events: none;
+  }
+  :global(html.theme-night) .cloud-frame::before {
+    background: color-mix(in srgb, rgb(var(--halo-avg, 110 110 125)) 45%, var(--paper));
   }
   .cloud-frame :global(img.main) {
     display: block;
     width: 100%;
     height: auto;
-    -webkit-mask-image: var(--mask), radial-gradient(closest-side, #000 var(--fade-start), transparent var(--fade-end));
-    mask-image: var(--mask), radial-gradient(closest-side, #000 var(--fade-start), transparent var(--fade-end));
+    -webkit-mask-image: var(--mask), radial-gradient(closest-side, #000 min(var(--fade-start), 78%), transparent min(var(--fade-end), 99%));
+    mask-image: var(--mask), radial-gradient(closest-side, #000 min(var(--fade-start), 78%), transparent min(var(--fade-end), 99%));
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;
@@ -181,8 +194,8 @@ const { mask, spill, halo } = cloudMasks(seed, keep);
     object-fit: cover;
     filter: blur(14px) saturate(1.6) brightness(1.05);
     opacity: 0.8;
-    -webkit-mask-image: var(--spill), radial-gradient(closest-side, #000 var(--spill-fade-start), transparent var(--spill-fade-end));
-    mask-image: var(--spill), radial-gradient(closest-side, #000 var(--spill-fade-start), transparent var(--spill-fade-end));
+    -webkit-mask-image: var(--spill), radial-gradient(closest-side, #000 min(var(--spill-fade-start), 55%), transparent min(var(--spill-fade-end), 97%));
+    mask-image: var(--spill), radial-gradient(closest-side, #000 min(var(--spill-fade-start), 55%), transparent min(var(--spill-fade-end), 97%));
     -webkit-mask-size: 100% 100%;
     mask-size: 100% 100%;
     -webkit-mask-repeat: no-repeat;

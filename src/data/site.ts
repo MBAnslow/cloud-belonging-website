@@ -25,7 +25,7 @@ export const site = {
 };
 
 export const nav = [
-  { href: '/installation/', label: 'Installation' },
+  { href: '/installations/', label: 'Installations' },
   { href: '/concept/', label: 'Concept' },
   { href: '/process/', label: 'Process' },
   { href: '/collaborate/', label: 'Collaborate' },

@@ -1,0 +1,164 @@
+---
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import mapSvg from '../assets/maps/carry-route-dark.svg?raw';
+
+export interface MapPhoto {
+  /** Matches the `data-photo` id of a frame in the map SVG. */
+  id: string;
+  thumb: ImageMetadata;
+  image: ImageMetadata;
+  alt: string;
+  caption?: string;
+}
+
+interface Props {
+  photos: MapPhoto[];
+  alt: string;
+  caption?: string;
+  class?: string;
+}
+
+const { photos, alt, caption, class: className } = Astro.props;
+
+// The `data-gallery` / `.tile` hooks open photos in MediaGallery's lightbox, so a MediaGallery must be on the page.
+const attr = (s: string) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;');
+
+let svg = mapSvg.replace(/<title>.*?<\/title>/, `<title>${attr(alt)}</title>`);
+for (const p of photos) {
+  const thumb = await getImage({ src: p.thumb, width: 480 });
+  const full = await getImage({ src: p.image, width: Math.min(2000, p.image.width) });
+  const label = p.caption ?? p.alt;
+  svg = svg
+    .replaceAll(`__PHOTO_${p.id}__`, thumb.src)
+    .replace(
+      `class="map-photo" data-photo="${p.id}"`,
+      `class="map-photo tile" data-photo="${p.id}" data-kind="image" data-src="${full.src}" data-alt="${attr(p.alt)}" data-caption="${attr(p.caption ?? '')}" tabindex="0" role="button" aria-label="Open ${attr(label)} in the viewer"`,
+    );
+}
+---
+
+<figure class:list={['carry-map', className]}>
+  <div class="scroll" data-gallery set:html={svg} />
+  <figcaption>
+    {caption} Map data edited from © <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>.
+  </figcaption>
+</figure>
+
+<script>
+  document.querySelectorAll<HTMLElement>('.carry-map .scroll').forEach((map) => {
+    map.querySelectorAll<SVGGElement>('.map-photo').forEach((photo) => {
+      const arrow = map.querySelector(`.map-arrow[data-for="${photo.dataset.photo}"]`);
+      const activate = (on: boolean) => {
+        map.classList.toggle('has-active', on);
+        arrow?.classList.toggle('is-active', on);
+      };
+      photo.addEventListener('pointerenter', () => activate(true));
+      photo.addEventListener('pointerleave', () => activate(false));
+      photo.addEventListener('focus', () => activate(true));
+      photo.addEventListener('blur', () => activate(false));
+      photo.addEventListener('keydown', (e) => {
+        if (e.key !== 'Enter' && e.key !== ' ') return;
+        e.preventDefault();
+        photo.dispatchEvent(new MouseEvent('click', { bubbles: true }));
+      });
+    });
+  });
+</script>
+
+<style>
+  .carry-map {
+    margin: 0;
+  }
+  .scroll {
+    overflow-x: auto;
+    border-radius: var(--radius);
+    background: #0b1026;
+    box-shadow: 0 30px 80px -40px #000;
+  }
+  .scroll :global(svg) {
+    display: block;
+    width: 100%;
+    min-width: 40rem;
+    height: auto;
+  }
+  .scroll :global(.map-photo) {
+    cursor: zoom-in;
+    outline: none;
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform 0.5s cubic-bezier(0.2, 0.7, 0.2, 1);
+  }
+  .scroll :global(.map-photo:hover),
+  .scroll :global(.map-photo:focus-visible) {
+    transform: rotate(calc(var(--tilt) * -1)) scale(1.07);
+  }
+  .scroll :global(.map-arrow) {
+    transition: opacity 0.4s;
+  }
+  .scroll :global(.map-arrow .ink) {
+    transition: fill 0.3s;
+  }
+  .scroll.has-active :global(.map-arrow:not(.is-active)) {
+    opacity: 0.3;
+  }
+  .scroll :global(.map-arrow.is-active .ink) {
+    fill: #ff8a6e;
+  }
+  .scroll :global(.target-ring) {
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  .scroll :global(.map-arrow.is-active .target-ring) {
+    animation: carry-map-ring 2.6s cubic-bezier(0.2, 0.6, 0.3, 1) both;
+  }
+  .scroll:hover :global(.route-line) {
+    animation: carry-map-walk 3.5s linear infinite;
+  }
+  @keyframes carry-map-ring {
+    from {
+      opacity: 0;
+      transform: scale(0.6);
+    }
+    25% {
+      opacity: 0.9;
+    }
+    to {
+      opacity: 0;
+      transform: scale(3);
+    }
+  }
+  @keyframes carry-map-walk {
+    to {
+      stroke-dashoffset: -15;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .scroll :global(.map-photo),
+    .scroll :global(.map-arrow),
+    .scroll :global(.map-arrow .ink) {
+      transition: none;
+    }
+    .scroll :global(.map-photo:hover),
+    .scroll :global(.map-photo:focus-visible) {
+      transform: none;
+    }
+    .scroll :global(.map-arrow.is-active .target-ring),
+    .scroll:hover :global(.route-line) {
+      animation: none;
+    }
+  }
+  .scroll :global(.map-photo:focus-visible > rect:first-of-type) {
+    stroke: var(--dusk);
+    stroke-opacity: 1;
+    stroke-width: 5;
+  }
+  figcaption {
+    margin-top: 0.7rem;
+    font-size: 0.85rem;
+    color: var(--ink-faint);
+  }
+  figcaption a {
+    color: inherit;
+  }
+</style>

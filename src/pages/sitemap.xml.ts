@@ -1,7 +1,12 @@
 import type { APIRoute } from 'astro';
 import { getJournal } from '../lib/journal';
 
-const STATIC = ['/', '/installation/', '/concept/', '/process/', '/collaborate/', '/about/'];
+const STATIC = [
+  '/',
+  '/installations/',
+  '/installations/cloud-interbeing/',
+  '/installations/poetry/',
+  '/concept/', '/process/', '/collaborate/', '/about/'];
 
 export const GET: APIRoute = async ({ site }) => {
   const origin = site ?? new URL('https://www.cloudfulness.life');
