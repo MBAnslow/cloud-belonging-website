@@ -4,6 +4,7 @@ import Base from '../layouts/Base.astro';
 import JournalCard from '../components/JournalCard.astro';
 import Cloud3D from '../components/Cloud3D.astro';
 import CloudFrame from '../components/CloudFrame.astro';
+import InstagramIcon from '../components/InstagramIcon.astro';
 import { getJournal } from '../lib/journal';
 import { site } from '../data/site';
 import callForBelonging from '../assets/photos/home/call-for-belonging-flag.jpg';
@@ -157,6 +158,12 @@ const introLetters = introPhrases.map((phrase, p) => {
         <em>Cloudfulness</em> took place on Saturday 21 November at École Normale Supérieure – PSL, in a reduced form of the ENS gala. We'll share more of that event soon.
       </p>
       <p class="lede">Our next event is planned for January.</p>
+      <p>
+        <a class="button instagram-follow" href={site.instagram.url} target="_blank" rel="noopener">
+          <InstagramIcon class="instagram-icon" />
+          Follow @{site.instagram.handle}<span class="wide-only"> for the next date</span>
+        </a>
+      </p>
     </div>
   </section>
 
@@ -765,6 +772,20 @@ const introLetters = introPhrases.map((phrase, p) => {
   }
   .upcoming-inner .lede {
     margin-inline: auto;
+  }
+  .instagram-follow {
+    margin-top: 0.75rem;
+    white-space: nowrap;
+  }
+  @media (max-width: 34rem) {
+    .instagram-follow .wide-only {
+      display: none;
+    }
+  }
+  .instagram-follow :global(.instagram-icon) {
+    width: 1.15em;
+    height: 1.15em;
+    flex: none;
   }
   .upcoming-slots {
     list-style: none;
